@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Recipe System - Home</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flaticon@1.0.0/font/flaticon.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="bi bi-flower1"></i>
+                <span>Smart Recipe</span>
+            </div>
+            
+            <div class="nav-actions">
+                <button id="theme-toggle" class="icon-btn" title="Toggle Theme">
+                    <i class="bi bi-sun-fill"></i>
+                </button>
+                <button id="menu-toggle" class="icon-btn hamburger" title="Toggle Menu">
+                    <i class="bi bi-list"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Side Menu -->
+    <div id="side-menu" class="side-menu">
+        <div class="menu-header">
+            <h3>Menu</h3>
+            <button id="close-menu" class="icon-btn" type="button" title="Close menu">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        
+        <div class="menu-user">
+            <div class="user-avatar">
+                <i class="bi bi-person-circle"></i>
+            </div>
+            <p class="user-name">{{ username }}</p>
+        </div>
+        
+        <ul class="menu-list">
+            <li class="menu-item active">
+                <a href="#home" data-section="home">
+                    <i class="bi bi-house-door"></i>
+                    <span>Home</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#saved" data-section="saved">
+                    <i class="bi bi-bookmark-heart"></i>
+                    <span>Saved Recipes</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#health" data-section="health">
+                    <i class="bi bi-heart-pulse"></i>
+                    <span>Health & Dietary</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#skin" data-section="skin">
+                    <i class="bi bi-stars"></i>
+                    <span>Skin-Type Foods</span>
+                </a>
+            </li>
+            <li class="menu-item logout-item">
+                <a href="/logout">
+                    <i class="bi bi-box-arrow-right"></i>
+                    <span>Logout</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+    
+    <div class="overlay" id="menu-overlay"></div>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home-section" class="content-section active">
+            <div class="container">
+                <div class="hero-section">
+                    <h1 class="page-title">Discover Your Next Meal</h1>
+                    <p class="page-subtitle">Search by name, ingredients, or let us surprise you with recommendations</p>
+                </div>
+                
+                <!-- Search Section -->
+                <div class="search-container">
+                    <div class="search-box">
+                        <i class="bi bi-search"></i>
+                        <input 
+                            type="text" 
+                            id="recipe-search" 
+                            placeholder="Search recipes by name..."
+                            autocomplete="off"
+                        >
+                        <button id="voice-search-btn" class="voice-btn" title="Voice Search">
+                            <i class="bi bi-mic-fill"></i>
+                        </button>
+
+                    </div>
+                    <p id="searchResultText" class="search-result-text"></p>
+                    
+                    <div class="search-filters">
+                        <div class="filter-group">
+                            <label for="members-select">
+                                <i class="bi bi-people"></i>
+                                Servings:
+                            </label>
+                            <select id="members-select">
+                                <option value="1">1 Person</option>
+                                <option value="2" selected>2 People</option>
+                                <option value="3" selected>3 People</option>
+                                <option value="4" selected>4 People</option>
+                                <option value="5" selected>5 People</option>
+                                <option value="6">6 People</option>
+                                <option value="8">8 People</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <button id="ingredient-search-toggle" class="btn-secondary">
+                                <i class="bi bi-egg-fried"></i>
+                                Search by Ingredients
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="ingredient-search-panel" class="ingredient-panel hidden">
+                        <input 
+                            type="text" 
+                            id="ingredient-input" 
+                            placeholder="Enter ingredients (e.g., chicken, tomato)"
+                        >
+                        <button id="search-ingredients-btn" class="btn-primary">
+                            <i class="bi bi-search"></i>
+                            Search
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Recipe Grid -->
+                <div class="recipes-header">
+                    <h2>Recommended Recipes</h2>
+                    <button id="refresh-recipes" class="btn-icon" title="Refresh Recommendations">
+                        <i class="bi bi-arrow-clockwise"></i>
+                    </button>
+                </div>
+                
+                <div id="recipe-grid" class="recipe-grid">
+                    <div class="loading-spinner">
+                        <i class="bi bi-arrow-repeat spin"></i>
+                        <p>Loading delicious recipes...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Saved Recipes Section -->
+        <section id="saved-section" class="content-section">
+            <div class="container">
+                <div class="hero-section">
+                    <h1 class="page-title">Your Saved Recipes</h1>
+                    <p class="page-subtitle">Access your favorite recipes anytime</p>
+                </div>
+                
+                <div id="saved-recipe-grid" class="recipe-grid">
+                    <div class="empty-state">
+                        <i class="bi bi-bookmark-heart"></i>
+                        <h3>No Saved Recipes Yet</h3>
+                        <p>Start exploring and save your favorite recipes</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Health & Dietary Section -->
+        <section id="health-section" class="content-section">
+            <div class="container">
+                <div class="hero-section">
+                    <h1 class="page-title">Health & Dietary Recommendations</h1>
+                    <p class="page-subtitle">Personalized recipes for your health goals</p>
+                </div>
+                
+                <div class="health-selector">
+                    <div class="selector-group">
+                        <label for="health-goal-select">
+                            <i class="bi bi-heart-pulse"></i>
+                            Health Goal:
+                        </label>
+                        <select id="health-goal-select" title="Select your health goal">
+                            <option value="general">General Wellness</option>
+                            <option value="weight_loss">Weight Loss</option>
+                            <option value="muscle_gain">Muscle Gain</option>
+                            <option value="heart_health">Heart Health</option>
+                            <option value="diabetes">Diabetes Management</option>
+                        </select>
+                    </div>
+                    
+                    <button id="apply-health-filter" class="btn-primary">
+                        <i class="bi bi-check-circle"></i>
+                        Get Recommendations
+                    </button>
+                </div>
+                
+                <div id="health-recipe-grid" class="recipe-grid"></div>
+            </div>
+        </section>
+        
+        <!-- Skin-Type Section -->
+        <section id="skin-section" class="content-section">
+            <div class="container">
+                <div class="hero-section">
+                    <h1 class="page-title">Skin-Type Based Food Recommendations</h1>
+                    <p class="page-subtitle">Nourish your skin from within</p>
+                </div>
+                
+                <div class="skin-selector">
+                    <div class="skin-types">
+                            <button type="button" class="skin-type-btn active" data-skin="normal">
+                                <i class="bi bi-stars"></i>
+                                Normal
+                            </button>
+                            <button type="button" class="skin-type-btn" data-skin="dry">
+                                <i class="bi bi-droplet"></i>
+                                Dry
+                            </button>
+                            <button type="button" class="skin-type-btn" data-skin="oily">
+                                <i class="bi bi-moisture"></i>
+                                Oily
+                            </button>
+                            <button type="button" class="skin-type-btn" data-skin="combination">
+                                <i class="bi bi-hurricane"></i>
+                                Combination
+                            </button>
+                            <button type="button" class="skin-type-btn" data-skin="sensitive">
+                                <i class="bi bi-balloon-heart"></i>
+                                Sensitive
+                            </button>
+                        </div>
+                </div>
+                
+                <div id="skin-recipe-grid" class="recipe-grid"></div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Recipe Detail Modal -->
+    <div id="recipe-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="close-modal" title="Close recipe details">
+                <i class="bi bi-x-lg"></i>
+            </button>
+            
+            <div id="modal-body" class="modal-body">
+                <!-- Recipe details will be loaded here -->
+            </div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
